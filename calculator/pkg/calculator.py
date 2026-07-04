@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 
+
 class Calculator:
     def __init__(self) -> None:
         self.operators: dict[str, Callable[[float, float], float]] = {
@@ -10,10 +11,11 @@ class Calculator:
             "*": lambda a, b: a * b,
             "/": lambda a, b: a / b,
         }
+        # Correct operator precedence: * and / have higher precedence than + and -
         self.precedence: dict[str, int] = {
-            "+": 1,  # Changed from 3 to 1
+            "+": 1,
             "-": 1,
-            "*": 2,  # Changed from 2 to 2 (correct)
+            "*": 2,
             "/": 2,
         }
 
