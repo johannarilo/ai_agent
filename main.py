@@ -44,6 +44,7 @@ def generate_content(client: OpenAI, messages: list[dict], verbose: bool) -> Non
         model="openrouter/free",
         messages=messages,
         tools=available_functions,
+        temperature=0,
     )
 
     # response = client.chat.completions.create(
@@ -68,9 +69,10 @@ def generate_content(client: OpenAI, messages: list[dict], verbose: bool) -> Non
         return
 
     for tool_call in message.tool_calls:
+        if tool_call.type != "function":
+            continue
         function_args = json.loads(tool_call.function.arguments or "{}")
-        print(
-            f"Calling function: {tool_call.function.name}({function_args})")
+        print(f"Calling function: {tool_call.function.name}({function_args})")
 
 
 if __name__ == "__main__":

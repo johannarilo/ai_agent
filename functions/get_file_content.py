@@ -1,19 +1,39 @@
 import os
 from config import MAX_CHARS
 
+
+# schema_get_file_content = {
+#     "type": "function",
+#     "function": {
+#         "name": "get_file_content",
+#         "description": "Reads the contents of a file at a specified path relative to the working directory.",
+#         "parameters": {
+#             "type": "object",
+#             "properties": {
+#                 "file_path": {
+#                     "type": "string",
+#                     "description": "File path to read content from, relative to the working directory",
+#                 },
+#             },
+#             "required": ["file_path"],
+#         },
+#     },
+# }
+
 schema_get_file_content = {
     "type": "function",
     "function": {
         "name": "get_file_content",
-        "description": "Reads a file in a specified directory relative to the working directory",
+        "description": f"Retrieves the content (at most {MAX_CHARS} characters) of a specified file within the working directory",
         "parameters": {
             "type": "object",
             "properties": {
-                "directory": {
+                "file_path": {
                     "type": "string",
-                    "description": "File path to read content from, relative to the working directory",
+                    "description": "Path to the file to read, relative to the working directory",
                 },
             },
+            "required": ["file_path"],
         },
     },
 }
